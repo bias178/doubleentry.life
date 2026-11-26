@@ -12,6 +12,15 @@
 // }
 var BLOG_POSTS = [
   {
+    title: "Semiconductors, AI and Data Centers: 390 Billion Dollars of Purchase Commitments Not on the Balance Sheet",
+    note:  "13",
+    date:  "26 Nov 2026",
+    topic: "Purchase commitments, inventory",
+    type:  "company",
+    url:   "note-13-purchase-commitments.html",
+    desc:  "A semiconductor company has promised its suppliers almost ten times the inventory it holds. The balance sheet barely mentions it."
+  },
+  {
     title: "Like for Like: One Quarter, Four Growth Rates",
     note:  "12",
     date:  "10 Nov 2026",
