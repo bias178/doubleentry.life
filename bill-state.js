@@ -2,10 +2,10 @@
 // Single source of truth. Update only when a new episode is published.
 
 var BILL_STATE = {
-  episode: "EP.35",
+  episode: "EP.36",
   fy:      "FY 2026",
-  date:    "17 Nov 2026",
-  concept: "Prepaid Expense",
+  date:    "3 Dec 2026",
+  concept: "Fair Value Through Profit or Loss",
 
   // Drives the "Next entry" link on every episode page. Update this to the
   // new episode's own number/url/title each time a new episode is
@@ -13,9 +13,9 @@ var BILL_STATE = {
   // latestEpisode.number and resolves its "Next entry" link automatically:
   // no need to reopen and edit the previous episode's file by hand.
   latestEpisode: {
-    number: 35,
-    url:    "ep-35.html",
-    title:  "A Black Friday deal: a year of streaming for 70 euro. Bill's ledger keeps count, month by month."
+    number: 36,
+    url:    "ep-36.html",
+    title:  "ETF, TER and Zero Commission: What 300 Euro in a World Index Fund Looks Like in a Ledger"
   },
 
   // Homepage BillBoard "Insight" panel (index.html). Previously hardcoded in
@@ -23,9 +23,10 @@ var BILL_STATE = {
   // EP.26", pairing EP.26's number with EP.19's concept. Now it lives here and
   // updates with everything else.
   insight: {
-    label: "Prepaid Expense / EP.35",
-    html:  "Bill pays <strong>70</strong> euro on 17 November for a year of a video streaming service, on the Black Friday offer.<br><br>The ledger charges him about <strong>6</strong> euro a month, so the 70 euro stands on the balance sheet as a prepaid expense and falls by 6 every month. 12 euro will reach the FY 2026 books and 58 the FY 2027 books.<br><br>Net assets do not move on the day. They stand at <strong>7,247</strong>; cash goes from 3,182 to 3,112.<br><br><strong>A prepayment buys months, and the ledger uses them up one at a time.</strong>"
+    label: "Fair Value Through Profit or Loss / EP.36",
+    html:  "Bill buys 10 units of a world index ETF on 2 December for <strong>300</strong> euro, with no commission. The fund's yearly cost, the TER, is paid inside the fund and has no line in his ledger.<br><br>The ledger records the units at what he paid, and from the next closing it will carry them at market price, with the difference going through profit or loss.<br><br>Net assets do not move on the day. They stand at <strong>7,392</strong>; cash goes from 3,222 to 2,922.<br><br><strong>The ledger records what he paid today and will keep restating what he owns.</strong>"
   },
+
 
 
 
@@ -42,7 +43,7 @@ var BILL_STATE = {
   // FY2026 is the only open fiscal year. Update this by 1 each time a new
   // episode is published. FY2024 (9 EP) and FY2025 (11 EP) are closed and
   // stay static everywhere else in the site.
-  fy2026EpisodeCount: 15,
+  fy2026EpisodeCount: 16,
   fy2024EpisodeCount: 9,
   fy2025EpisodeCount: 11,
 
@@ -106,21 +107,22 @@ var BILL_STATE = {
   //   rows: label, val, tone ("pos" | "neg" | "" for neutral)
   //   divider: true inserts a rule above that row
   homeFeature: {
-    eyebrow:  "Prepaid expense",
-    headline: "A Black Friday deal: a year of streaming for 70 euro. Bill's ledger keeps count, month by month.",
+    eyebrow:  "Fair value",
+    headline: "ETF, TER and Zero Commission: What 300 Euro in a World Index Fund Looks Like in a Ledger",
     body: [
-      "On 17 November Bill takes the Black Friday offer on the annual plan of a video streaming service: 70 euro instead of 140, against 168 at the monthly rate. His account loses the 70 euro that day. The ledger divides it by 12 and charges him about 6 euro a month.",
-      "What he has paid and not yet used stays on the balance sheet as a prepaid expense, 70 euro on the day, falling by 6 every month. Net assets do not move. They stand at 7,247, and cash goes from 3,182 to 3,112."
+      "On 2 December Bill buys 10 units of a world index ETF at 30.00 euro: 300 euro, with no purchase commission. The fund's yearly cost, the TER of 0.20 percent, is taken inside the fund, so his ledger has no line for it.",
+      "The ledger records the units at what he paid. At each closing it restates them at market price, and the difference goes through profit or loss even if he sells nothing. Net assets do not move on the day. They stand at 7,392, and cash goes from 3,222 to 2,922."
     ],
     rows: [
-      { label: "Annual plan paid",                 val: "-70",       tone: "neg" },
-      { label: "Prepaid expense",                  val: "70",        tone: "" },
-      { label: "Monthly cost (70 / 12)",           val: "6",         tone: "neg" },
-      { label: "Expense recognised today",         val: "0",         tone: "", divider: true },
-      { label: "Cash after payment",               val: "3,112",     tone: "" },
-      { label: "Net assets",                       val: "7,247",     tone: "", divider: true }
+      { label: "ETF bought (10 x 30.00)",          val: "-300",      tone: "neg" },
+      { label: "Financial asset (ETF)",            val: "300",       tone: "" },
+      { label: "Commission",                       val: "0",         tone: "" },
+      { label: "TER entered in the ledger",        val: "0",         tone: "" },
+      { label: "Cash after purchase",              val: "2,922",     tone: "", divider: true },
+      { label: "Net assets",                       val: "7,392",     tone: "", divider: true }
     ]
   },
+
 
 
 
@@ -160,15 +162,22 @@ var BILL_STATE = {
   //    5,912 and net assets stay at 7,013.50. Only liquidity moves.
   //  - Bill therefore closes September holding two deposits. The old 1,200 is
   //    refunded on 1 Oct, when the keys go back, and is posted next time.
-  savings:    3112,
+  // EP.36 (3 Dec 2026): November closed and the 1 Dec payments posted (BNPL 150, rent 750), then the first ETF
+  // (2 Dec, 10 units at 30.00 = 300, no commission, TER 0.20% inside the fund, no entry). See the update log.
+  savings:    2922,
   deposit:    2250,
-  intangible: 1312,
-  phoneBookValue: 92,
-  bnplPayable: 300,
+  intangible: 1249,
+  phoneBookValue: 81,
+  bnplPayable: 150,
   // EP.35 (17 Nov 2026): annual plan of a video streaming service, 70 paid on 17 Nov, 12 months
   // (Nov 2026 to Oct 2027), 6 a month, the last month 4. Prepaid expense, current asset. Cash 3,182 -> 3,112.
   // At 31 Dec 2026: 58 left (12 charged to FY 2026). Net assets unchanged at 7,247.
-  prepaid:    70,
+  prepaid:    64,
+
+  // EP.36 (2 Dec 2026): units of a world index ETF, 10 at 30.00, measured at fair value through profit or loss
+  // (IFRS 9, 4.1.4 and 5.7.1; IFRS 13 level 1). Carried at cost until the first adjustment, which falls at the
+  // 31 Dec 2026 closing (FY 2026 annual closing episode). Shown as non-current in start.html (held as an investment).
+  etf:        300,
 
   // Lease (EP.32, 1 Oct 2026). First time the running balance sheet carries a
   // lease. The previous lease (EP.17, 12 months at 600) used the IFRS 16 short-term
@@ -180,10 +189,10 @@ var BILL_STATE = {
   // still outstanding after the 1 Oct payment; the ROU asset is that liability
   // plus the 750 paid at commencement. Split: 8,340 current, 3,676 non-current.
   // Monthly from October: depreciation 709 + interest on the liability.
-  rouAsset:               12057,
-  leaseLiability:         11346,
-  leaseLiabCurrent:        8395,
-  leaseLiabNonCurrent:     2951,
+  rouAsset:               11348,
+  leaseLiability:         10672,
+  leaseLiabCurrent:        8452,
+  leaseLiabNonCurrent:     2220,
 
   // Balance sheet - prior year close (FY2025, Dec 2025)
   prior_savings: 4544,
@@ -192,6 +201,7 @@ var BILL_STATE = {
   prior_phoneBookValue: 213,
   prior_bnplPayable: 0,
   prior_prepaid: 0,
+  prior_etf: 0,
   prior_rouAsset: 0,
   prior_leaseLiability: 0,
 
@@ -216,10 +226,12 @@ var BILL_STATE = {
   // EP.33: Cash 36, Equity 44 and Stress 64 hold, because nothing is posted. Future
   // 69 -> 71: a 3 year tie to the employer with a 3,000 grant behind it, conditional
   // on staying until 1 Oct 2029, so the horizon lengthens but nothing is banked.
-  cash:   36,
-  equity: 45,
+  // EP.36: Cash 36 -> 33 (buffer 3,112 -> 2,922 after the 1 Dec payments and the purchase), Equity 45 -> 46,
+  // Stress 66 unchanged, Future 71 -> 73 (Bill starts investing; decision of Biagio, 29 Nov 2026).
+  cash:   33,
+  equity: 46,
   stress: 66,
-  future: 71,
+  future: 73,
 
   // Label for the homepage vitals panel. The comparison is always the close
   // of the last completed fiscal year against the current state. Change this
@@ -237,7 +249,7 @@ var BILL_STATE = {
 BILL_STATE.surplus = BILL_STATE.income + BILL_STATE.rent + BILL_STATE.utilities +
                      BILL_STATE.food + BILL_STATE.transport + BILL_STATE.phone +
                      BILL_STATE.subs + BILL_STATE.social + BILL_STATE.misc;
-BILL_STATE.totalAssets  = BILL_STATE.savings + BILL_STATE.deposit + BILL_STATE.prepaid + BILL_STATE.intangible + BILL_STATE.phoneBookValue + BILL_STATE.rouAsset;
+BILL_STATE.totalAssets  = BILL_STATE.savings + BILL_STATE.deposit + BILL_STATE.prepaid + BILL_STATE.etf + BILL_STATE.intangible + BILL_STATE.phoneBookValue + BILL_STATE.rouAsset;
 BILL_STATE.totalLiab    = BILL_STATE.bnplPayable + BILL_STATE.leaseLiability;
 BILL_STATE.netAssets    = BILL_STATE.totalAssets - BILL_STATE.totalLiab;
 BILL_STATE.totalEpisodes = BILL_STATE.fy2024EpisodeCount +
@@ -250,11 +262,28 @@ BILL_STATE.prior_surplus = BILL_STATE.prior_income + BILL_STATE.prior_rent +
                            BILL_STATE.prior_transport + BILL_STATE.prior_phone +
                            BILL_STATE.prior_subs + BILL_STATE.prior_social +
                            BILL_STATE.prior_misc;
-BILL_STATE.prior_totalAssets = BILL_STATE.prior_savings + BILL_STATE.prior_deposit + BILL_STATE.prior_prepaid + BILL_STATE.prior_intangible + BILL_STATE.prior_phoneBookValue + BILL_STATE.prior_rouAsset;
+BILL_STATE.prior_totalAssets = BILL_STATE.prior_savings + BILL_STATE.prior_deposit + BILL_STATE.prior_prepaid + BILL_STATE.prior_etf + BILL_STATE.prior_intangible + BILL_STATE.prior_phoneBookValue + BILL_STATE.prior_rouAsset;
 BILL_STATE.prior_totalLiab   = BILL_STATE.prior_bnplPayable + BILL_STATE.prior_leaseLiability;
 BILL_STATE.prior_netAssets   = BILL_STATE.prior_totalAssets - BILL_STATE.prior_totalLiab;
 
 // Update log
+// EP.36 3 Dec 2026: first ETF (IFRS 9 fair value through profit or loss). 10 units of a world index ETF bought
+//   on 2 Dec at 30.00 = 300, no commission (bank offer until 31 Dec 2026, illustrative), TER 0.20% a year inside
+//   the fund (0.60 a year on 300, about 5 a month), no entry: Dr Financial assets (ETF units) 300 / Cr Cash 300.
+//   New solar month, so the November accrual is posted with this episode (same pattern as EP.34): salary 1,740
+//   less recurring cash costs 730 = +1,010 (cash 3,112 -> 4,122); subscription expense 6 (prepaid 70 -> 64);
+//   smartphone 11 (92 -> 81); certification 63 (1,312 -> 1,249); right-of-use depreciation 709 (12,057 -> 11,348);
+//   lease interest 76 (11,346 x 8% / 12 = 75.64; liability 11,346 -> 11,422). November profit 1,740 - 730 - 6 - 11
+//   - 63 - 709 - 76 = 145. Net assets 7,247 -> 7,392; at 30 Nov assets 19,114, liabilities 11,722 (BNPL 300, lease
+//   11,422). 1 Dec payments posted as discrete entries (pattern of EP.32 and EP.34): BNPL instalment 150 (300 -> 150,
+//   one instalment left, 1 Jan) and rent 750 (lease liability 11,422 -> 10,672: 8,452 current, 2,220 non-current,
+//   PV of 15 payments at 8% / 12). Cash 4,122 -> 3,222 -> 2,922 after the ETF. After EP.36: assets 18,214 (cash
+//   2,922, ETF 300, deposits 2,250, certification 1,249, smartphone 81, prepaid 64, right-of-use 11,348),
+//   liabilities 10,822 (BNPL 150, lease 10,672), net assets 7,392. Vitals: Cash 36 -> 33, Equity 45 -> 46,
+//   Stress 66 unchanged, Future 71 -> 73. The monthly block stays on Nov 2026 (surplus 254, prior column Oct 2025):
+//   to be moved only on a decision. The first fair value adjustment falls at 31 Dec 2026 (closing episode).
+//   New balance-sheet line (ETF), so start.html (buildSFP) gained a row. Files touched: ep-36.html, bill-state.js,
+//   ledger.html (FY2026 archive), sitemap.xml, start.html, plus about.html (fallback net assets only).
 // EP.35 17 Nov 2026: prepaid expense (annual plan of a video streaming service, Black Friday
 //   offer). 70 paid on 17 Nov for 12 months (usual annual price 140, monthly plan 14, so 168
 //   over 12 months): Dr Prepaid expense 70 / Cr Cash 70. Cash 3,182 -> 3,112, prepaid 0 -> 70,

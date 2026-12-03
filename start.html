@@ -780,7 +780,7 @@ function buildSFP(s){
   function row(label,cur,pri,cls,liab){ var c=chg(cur-pri,liab); return '<div class="xbrl-row '+cls+'"><span class="xbrl-label">'+label+'</span><span class="xbrl-val'+(liab&&cur?' neg':'')+'">'+f(cur)+'</span><span class="xbrl-val muted">'+f(pri)+'</span><span class="xbrl-change '+c[0]+'">'+c[1]+'</span></div>'; }
   function sec(t){ return '<div class="xbrl-section"><span class="xbrl-section-label">'+t+'</span><span></span><span></span><span></span></div>'; }
   var pLC = s.prior_leaseLiabCurrent||0, pLN = (s.prior_leaseLiability||0) - pLC;
-  var nca = s.phoneBookValue + s.intangible + s.rouAsset, pnca = s.prior_phoneBookValue + s.prior_intangible + s.prior_rouAsset;
+  var nca = s.phoneBookValue + s.intangible + s.rouAsset + (s.etf||0), pnca = s.prior_phoneBookValue + s.prior_intangible + s.prior_rouAsset + (s.prior_etf||0);
   var ca = s.savings + s.deposit + (s.prepaid||0), pca = s.prior_savings + s.prior_deposit + (s.prior_prepaid||0);
   var cl = s.bnplPayable + s.leaseLiabCurrent, pcl = s.prior_bnplPayable + pLC;
   var h = '';
@@ -788,6 +788,7 @@ function buildSFP(s){
   h += row('Property, plant and equipment (net)', s.phoneBookValue, s.prior_phoneBookValue, 'indent');
   h += row('Intangible asset, certification (net)', s.intangible, s.prior_intangible, 'indent');
   h += row('Right-of-use asset (lease)', s.rouAsset, s.prior_rouAsset, 'indent');
+  h += row('Financial asset, ETF units (fair value)', s.etf||0, s.prior_etf||0, 'indent');
   h += row('Total non-current assets', nca, pnca, 'subtotal');
   h += sec('Current assets');
   h += row('Cash and cash equivalents', s.savings, s.prior_savings, 'indent');
