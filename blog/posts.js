@@ -12,6 +12,15 @@
 // }
 var BLOG_POSTS = [
   {
+    title: "A food company paid more in taxes than it earned before taxes",
+    note:  "14",
+    date:  "10 Dec 2026",
+    topic: "Income taxes, goodwill impairment",
+    type:  "company",
+    url:   "note-14-taxes-above-profit.html",
+    desc:  "Share price and P/E show a result, not how the company got there. One annual report, one goodwill write-down and a tax rate of 102%."
+  },
+  {
     title: "Semiconductors, AI and Data Centers: 390 Billion Dollars of Purchase Commitments Not on the Balance Sheet",
     note:  "13",
     date:  "26 Nov 2026",
