@@ -2,10 +2,10 @@
 // Single source of truth. Update only when a new episode is published.
 
 var BILL_STATE = {
-  episode: "EP.36",
+  episode: "EP.37",
   fy:      "FY 2026",
-  date:    "3 Dec 2026",
-  concept: "Fair Value Through Profit or Loss",
+  date:    "17 Dec 2026",
+  concept: "Contingent Asset",
 
   // Drives the "Next entry" link on every episode page. Update this to the
   // new episode's own number/url/title each time a new episode is
@@ -13,9 +13,9 @@ var BILL_STATE = {
   // latestEpisode.number and resolves its "Next entry" link automatically:
   // no need to reopen and edit the previous episode's file by hand.
   latestEpisode: {
-    number: 36,
-    url:    "ep-36.html",
-    title:  "ETF, TER and Zero Commission: What 300 Euro in a World Index Fund Looks Like in a Ledger"
+    number: 37,
+    url:    "ep-37.html",
+    title:  "Christmas Lottery: The Ledger Books the Cost Today. What About the Potential Winnings?"
   },
 
   // Homepage BillBoard "Insight" panel (index.html). Previously hardcoded in
@@ -23,8 +23,8 @@ var BILL_STATE = {
   // EP.26", pairing EP.26's number with EP.19's concept. Now it lives here and
   // updates with everything else.
   insight: {
-    label: "Fair Value Through Profit or Loss / EP.36",
-    html:  "Bill buys 10 units of a world index ETF on 2 December for <strong>300</strong> euro, with no commission. The fund's yearly cost, the TER, is paid inside the fund and has no line in his ledger.<br><br>The ledger records the units at what he paid, and from the next closing it will carry them at market price, with the difference going through profit or loss.<br><br>Net assets do not move on the day. They stand at <strong>7,392</strong>; cash goes from 3,222 to 2,922.<br><br><strong>The ledger records what he paid today and will keep restating what he owns.</strong>"
+    label: "Contingent Asset / EP.37",
+    html:  "Bill buys 2 lottery tickets at 5 euro each on 14 December. The ledger books the <strong>10</strong> euro as a cost the day he pays.<br><br>A possible prize is a contingent asset. It is recognised only when it is virtually certain, and the draw is on 6 January, after the year closes.<br><br>Cash goes from 2,922 to 2,912. Net assets stand at <strong>7,382</strong>.<br><br><strong>The ledger moves on the day he pays and waits for the day of the draw.</strong>"
   },
 
 
@@ -43,7 +43,7 @@ var BILL_STATE = {
   // FY2026 is the only open fiscal year. Update this by 1 each time a new
   // episode is published. FY2024 (9 EP) and FY2025 (11 EP) are closed and
   // stay static everywhere else in the site.
-  fy2026EpisodeCount: 16,
+  fy2026EpisodeCount: 17,
   fy2024EpisodeCount: 9,
   fy2025EpisodeCount: 11,
 
@@ -107,19 +107,18 @@ var BILL_STATE = {
   //   rows: label, val, tone ("pos" | "neg" | "" for neutral)
   //   divider: true inserts a rule above that row
   homeFeature: {
-    eyebrow:  "Fair value",
-    headline: "ETF, TER and Zero Commission: What 300 Euro in a World Index Fund Looks Like in a Ledger",
+    eyebrow:  "Contingent asset",
+    headline: "Christmas Lottery: The Ledger Books the Cost Today. What About the Potential Winnings?",
     body: [
-      "On 2 December Bill buys 10 units of a world index ETF at 30.00 euro: 300 euro, with no purchase commission. The fund's yearly cost, the TER of 0.20 percent, is taken inside the fund, so his ledger has no line for it.",
-      "The ledger records the units at what he paid. At each closing it restates them at market price, and the difference goes through profit or loss even if he sells nothing. Net assets do not move on the day. They stand at 7,392, and cash goes from 3,222 to 2,922."
+      "On 14 December Bill buys 2 lottery tickets at 5 euro each. The 10 euro goes into the ledger as a cost the day he pays, a choice declared in the episode.",
+      "The prize is another matter. A possible prize is a contingent asset, and it enters the ledger only when it is certain. The draw is on 6 January, after the year closes. Net assets go from 7,392 to 7,382, and cash from 2,922 to 2,912."
     ],
     rows: [
-      { label: "ETF bought (10 x 30.00)",          val: "-300",      tone: "neg" },
-      { label: "Financial asset (ETF)",            val: "300",       tone: "" },
-      { label: "Commission",                       val: "0",         tone: "" },
-      { label: "TER entered in the ledger",        val: "0",         tone: "" },
-      { label: "Cash after purchase",              val: "2,922",     tone: "", divider: true },
-      { label: "Net assets",                       val: "7,392",     tone: "", divider: true }
+      { label: "Tickets bought (2 x 5)",           val: "-10",       tone: "neg" },
+      { label: "Lottery tickets expense",          val: "10",        tone: "" },
+      { label: "Prize recognised",                 val: "0",         tone: "" },
+      { label: "Cash after purchase",              val: "2,912",     tone: "", divider: true },
+      { label: "Net assets",                       val: "7,382",     tone: "", divider: true }
     ]
   },
 
@@ -164,7 +163,9 @@ var BILL_STATE = {
   //    refunded on 1 Oct, when the keys go back, and is posted next time.
   // EP.36 (3 Dec 2026): November closed and the 1 Dec payments posted (BNPL 150, rent 750), then the first ETF
   // (2 Dec, 10 units at 30.00 = 300, no commission, TER 0.20% inside the fund, no entry). See the update log.
-  savings:    2922,
+  // EP.37 (14 Dec 2026): 2 lottery tickets at 5 = 10 paid, expensed when paid (declared policy choice). The prize is a
+  // contingent asset (IAS 37.31, 33, 89), not recognised: the draw is on 6 Jan 2027, after year end. Cash 2,922 -> 2,912.
+  savings:    2912,
   deposit:    2250,
   intangible: 1249,
   phoneBookValue: 81,
@@ -267,6 +268,16 @@ BILL_STATE.prior_totalLiab   = BILL_STATE.prior_bnplPayable + BILL_STATE.prior_l
 BILL_STATE.prior_netAssets   = BILL_STATE.prior_totalAssets - BILL_STATE.prior_totalLiab;
 
 // Update log
+// EP.37 17 Dec 2026: Christmas lottery tickets (contingent asset, IAS 37). 2 tickets at 5 bought on 14 Dec 2026,
+//   total 10: Dr Lottery tickets expense 10 / Cr Cash 10 (an expense when paid, declared policy choice: the ticket buys
+//   a chance, not an asset that can be sold or recovered). The possible prize is a contingent asset, not recognised
+//   (IAS 37.31), recognised only when virtually certain (IAS 37.33), disclosed only if probable (IAS 37.89).
+//   Italian GAAP: art. 2423-bis c.c., OIC 11, OIC 31. The draw is on 6 Jan 2027, after the reporting date: the outcome
+//   is not in the episode. IAS 10 is to be cited in the FY2026 closing episode (14 Jan 2027). Same solar month as
+//   EP.36, so no monthly accrual. Cash 2,922 -> 2,912, assets 18,214 -> 18,204, liabilities 10,822 unchanged, net assets
+//   7,392 -> 7,382. Vitals unchanged (Cash 33, Equity 46, Stress 66, Future 73). Monthly block stays on Nov 2026.
+//   No new balance-sheet line. Files touched: ep-37.html, bill-state.js, ledger.html, sitemap.xml, plus about.html
+//   (fallback net assets only).
 // EP.36 3 Dec 2026: first ETF (IFRS 9 fair value through profit or loss). 10 units of a world index ETF bought
 //   on 2 Dec at 30.00 = 300, no commission (bank offer until 31 Dec 2026, illustrative), TER 0.20% a year inside
 //   the fund (0.60 a year on 300, about 5 a month), no entry: Dr Financial assets (ETF units) 300 / Cr Cash 300.
