@@ -12,6 +12,15 @@
 // }
 var BLOG_POSTS = [
   {
+    title: "Automotive Cash Burn: The Electric and Hydrogen Projects That Went Up in Smoke",
+    note:  "15",
+    date:  "24 Dec 2026",
+    topic: "Cash burn, impairment, gross profit",
+    type:  "company",
+    url:   "note-15-automotive-cash-burn.html",
+    desc:  "2025, one carmaker: 22.3 billion euro net loss, 4.5 billion euro of industrial cash burned. What the accounts say about cancelled electric models, hydrogen and lost margin."
+  },
+  {
     title: "A food company paid more in taxes than it earned before taxes",
     note:  "14",
     date:  "10 Dec 2026",
